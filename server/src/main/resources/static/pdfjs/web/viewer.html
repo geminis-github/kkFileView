@@ -32,12 +32,58 @@ See https://github.com/adobe-type-tools/cmap-resources
 <script src="compatibility.mjs" type="module"></script>
 <script src="../build/pdf.mjs" type="module"></script>
 
-    <link rel="stylesheet" href="viewer.css" />
+    <link rel="stylesheet" href="viewer.css?v=ui-control-20260505" />
 
-  <script src="viewer.mjs" type="module"></script>
+  <script src="viewer.mjs?v=ui-control-20260505" type="module"></script>
   </head>
 
   <body tabindex="0">
+    <script>
+      (function () {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          if (params.get('hidesidebartoggle') === 'true') {
+            document.body.classList.add('kk-hide-sidebar-toggle');
+
+            var applyHideSidebarToggle = function () {
+              var toggleButton = document.getElementById('viewsManagerToggleButton');
+              var viewsManager = document.getElementById('viewsManager');
+              var outerContainer = document.getElementById('outerContainer');
+              var viewerContainer = document.getElementById('viewerContainer');
+              if (toggleButton) {
+                toggleButton.remove();
+              }
+              if (viewsManager) {
+                viewsManager.remove();
+              }
+              if (outerContainer) {
+                outerContainer.classList.remove('viewsManagerOpen', 'viewsManagerMoving', 'viewsManagerResizing');
+              }
+              if (viewerContainer) {
+                viewerContainer.style.setProperty('inset-inline-start', '0', 'important');
+                viewerContainer.style.setProperty('left', '0', 'important');
+              }
+            };
+
+            document.addEventListener('DOMContentLoaded', function () {
+              applyHideSidebarToggle();
+              var attempts = 0;
+              var timer = window.setInterval(function () {
+                attempts++;
+                applyHideSidebarToggle();
+                if (attempts >= 20) {
+                  window.clearInterval(timer);
+                }
+              }, 200);
+            });
+
+            window.addEventListener('load', applyHideSidebarToggle);
+          }
+        } catch (e) {
+          // Keep default viewer behavior when URL parsing is unavailable.
+        }
+      })();
+    </script>
     <div id="outerContainer">
       <span id="viewer-alert" class="visuallyHidden" role="alert"></span>
 

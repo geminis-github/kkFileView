@@ -17,6 +17,8 @@ public class PdfViewerCompatibilityTests {
 
         assertTrue(viewerHtml.contains("<script src=\"compatibility.mjs\" type=\"module\"></script>"));
         assertTrue(viewerHtml.indexOf("compatibility.mjs") < viewerHtml.indexOf("../build/pdf.mjs"));
+        assertTrue(viewerHtml.contains("viewer.css?v=ui-control-20260505"));
+        assertTrue(viewerHtml.contains("viewer.mjs?v=ui-control-20260505"));
     }
 
     @Test
@@ -31,6 +33,24 @@ public class PdfViewerCompatibilityTests {
         String pdfTemplate = readResource("/web/pdf.ftl");
 
         assertTrue(pdfTemplate.contains("#page=1&pagemode=thumbs"));
+    }
+
+    @Test
+    void shouldAddBodyMarkerForSidebarToggleHiding() throws IOException {
+        String viewerHtml = readResource("/static/pdfjs/web/viewer.html");
+
+        assertTrue(viewerHtml.contains("kk-hide-sidebar-toggle"));
+        assertTrue(viewerHtml.contains("params.get('hidesidebartoggle') === 'true'"));
+        assertTrue(viewerHtml.contains("applyHideSidebarToggle"));
+    }
+
+    @Test
+    void shouldProvideSameOriginEmbedWrapperForSidebarToggleControl() throws IOException {
+        String wrapperHtml = readResource("/static/pdfjs/web/viewer-embed.html");
+
+        assertTrue(wrapperHtml.contains("viewerFrame"));
+        assertTrue(wrapperHtml.contains("./viewer.html"));
+        assertTrue(wrapperHtml.contains("viewsManagerToggleButton"));
     }
 
     @Test

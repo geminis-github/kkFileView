@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    <title>PDF Embed Viewer</title>
+    <style>
+      html, body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        background: #2a2a2e;
+      }
+
+      #viewerFrame {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <iframe id="viewerFrame" title="PDF Embed Viewer"></iframe>
+    <script>
+      (function () {
+        const currentUrl = new URL(window.location.href);
+        const innerUrl = new URL('./viewer.html', currentUrl);
+
+        currentUrl.searchParams.forEach(function (value, key) {
+          if (key !== 'wrapper') {
+            innerUrl.searchParams.set(key, value);
+          }
+        });
+
+        const hideSidebarToggle = currentUrl.searchParams.get('hidesidebartoggle') === 'true';
+        const viewerFrame = document.getElementById('viewerFrame');
+
+        const applyHide = function () {
+          if (!hideSidebarToggle || !viewerFrame) {
+            return false;
+          }
+          const frameWindow = viewerFrame.contentWindow;
+          const frameDocument = frameWindow && frameWindow.document;
+          if (!frameDocument) {
+            return false;
+          }
+          const toggleButton = frameDocument.getElementById('viewsManagerToggleButton');
+          const viewsManager = frameDocument.getElementById('viewsManager');
+          const outerContainer = frameDocument.getElementById('outerContainer');
+          const viewerContainer = frameDocument.getElementById('viewerContainer');
+          if (!toggleButton || !viewsManager || !outerContainer || !viewerContainer) {
+            return false;
+          }
+
+          toggleButton.remove();
+
+          viewsManager.remove();
+
+          outerContainer.classList.remove('viewsManagerOpen', 'viewsManagerMoving', 'viewsManagerResizing');
+          viewerContainer.style.setProperty('inset-inline-start', '0', 'important');
+          viewerContainer.style.setProperty('left', '0', 'important');
+          return true;
+        };
+
+        viewerFrame.addEventListener('load', function () {
+          if (!hideSidebarToggle) {
+            return;
+          }
+          let attempts = 0;
+          const timer = window.setInterval(function () {
+            attempts++;
+            applyHide();
+            if (attempts >= 30) {
+              window.clearInterval(timer);
+            }
+          }, 200);
+        });
+
+        viewerFrame.src = innerUrl.toString();
+      })();
+    </script>
+  </body>
+</html>

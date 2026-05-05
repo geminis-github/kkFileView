@@ -76,6 +76,7 @@ public class ConfigConstants {
     public static final String DEFAULT_PDF_PRINT_DISABLE = "true";
     public static final String DEFAULT_PDF_DOWNLOAD_DISABLE = "true";
     public static final String DEFAULT_PDF_BOOKMARK_DISABLE = "true";
+    public static final String DEFAULT_PDF_SIDEBAR_TOGGLE_DISABLE = "false";
     public static final String DEFAULT_PDF_DISABLE_EDITING = "true";
     public static final String DEFAULT_PDF2_JPG_DPI = "105";
     public static final String DEFAULT_PDF_SMALL_DTI = "150";
@@ -194,6 +195,7 @@ public class ConfigConstants {
     private static String pdfPrintDisable;
     private static String pdfDownloadDisable;
     private static String pdfBookmarkDisable;
+    private static String pdfSidebarToggleDisable;
     private static int pdf2JpgDpi;
     private static boolean pdfDpiEnabled;
     private static int pdfSmallDpi;
@@ -335,6 +337,7 @@ public class ConfigConstants {
     public static String getPdfPrintDisable() { return pdfPrintDisable; }
     public static String getPdfDownloadDisable() { return pdfDownloadDisable; }
     public static String getPdfBookmarkDisable() { return pdfBookmarkDisable; }
+    public static String getPdfSidebarToggleDisable() { return pdfSidebarToggleDisable; }
     public static String getPdfDisableEditing() { return pdfDisableEditing; }
     public static int getPdf2JpgDpi() { return pdf2JpgDpi; }
     public static int getPdfTimeoutSmall() { return pdfTimeoutSmall; }
@@ -558,6 +561,10 @@ public class ConfigConstants {
     @Value("${pdf.bookmark.disable:true}")
     public void setPdfBookmarkDisable(String pdfBookmarkDisable) { setPdfBookmarkDisableValue(pdfBookmarkDisable); }
     public static void setPdfBookmarkDisableValue(String pdfBookmarkDisable) { ConfigConstants.pdfBookmarkDisable = pdfBookmarkDisable; }
+
+    @Value("${pdf.sidebar.toggle.disable:false}")
+    public void setPdfSidebarToggleDisable(String pdfSidebarToggleDisable) { setPdfSidebarToggleDisableValue(pdfSidebarToggleDisable); }
+    public static void setPdfSidebarToggleDisableValue(String pdfSidebarToggleDisable) { ConfigConstants.pdfSidebarToggleDisable = pdfSidebarToggleDisable; }
 
     @Value("${pdf.disable.editing:true}")
     public void setpdfDisableEditing(String pdfDisableEditing) { setPdfDisableEditingValue(pdfDisableEditing); }

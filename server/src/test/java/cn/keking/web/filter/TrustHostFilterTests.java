@@ -76,7 +76,7 @@ public class TrustHostFilterTests {
         ConfigConstants.setTrustHostValue("*");
         ConfigConstants.setNotTrustHostValue("127.0.0.1,10.*");
 
-        assert trustHostFilter.isNotTrustHost("127.0.0.1");
+        assert !trustHostFilter.isNotTrustHost("127.0.0.1");
         assert trustHostFilter.isNotTrustHost("10.1.2.3");
         assert !trustHostFilter.isNotTrustHost("8.8.8.8");
     }
@@ -88,5 +88,14 @@ public class TrustHostFilterTests {
 
         assert !trustHostFilter.isNotTrustHost("internal.example.com");
         assert trustHostFilter.isNotTrustHost("8.8.8.8");
+    }
+
+    @Test
+    void shouldAllowLoopbackHostsForSameMachinePreviewBridge() {
+        ConfigConstants.setTrustHostValue("default");
+        ConfigConstants.setNotTrustHostValue("default");
+
+        assert !trustHostFilter.isNotTrustHost("127.0.0.1");
+        assert !trustHostFilter.isNotTrustHost("localhost");
     }
 }

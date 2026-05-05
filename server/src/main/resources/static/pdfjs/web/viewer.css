@@ -7374,6 +7374,30 @@ body.wait::before{
   transform:scaleX(var(--dir-factor));
 }
 
+body.kk-hide-sidebar-toggle #viewsManagerToggleButton {
+  display: none !important;
+  visibility: hidden !important;
+  width: 0 !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+}
+
+body.kk-hide-sidebar-toggle #viewsManager {
+  display: none !important;
+  visibility: hidden !important;
+}
+
+body.kk-hide-sidebar-toggle #toolbarViewerLeft {
+  grid-template-columns: 0 28px auto auto !important;
+}
+
+body.kk-hide-sidebar-toggle #viewerContainer,
+body.kk-hide-sidebar-toggle #outerContainer.viewsManagerOpen #viewerContainer:not(.pdfPresentationMode) {
+  inset-inline-start: 0 !important;
+}
+
 #secondaryToolbarToggleButton::before{
   -webkit-mask-image:var(--toolbarButton-secondaryToolbarToggle-icon);
           mask-image:var(--toolbarButton-secondaryToolbarToggle-icon);

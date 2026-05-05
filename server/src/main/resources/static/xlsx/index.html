@@ -25,6 +25,31 @@
          //  console.log(search); 
           
                 let mask = document.getElementById("lucky-mask-demo");
+                    function hidePreviewOnlyUi() {
+                            const applyHide = function () {
+                                const workArea = document.querySelector('.luckysheet-work-area.luckysheet-noselected-text');
+                                const buttonArea = document.querySelector('#button-area');
+                                if (workArea) {
+                                    workArea.style.display = 'none';
+                                }
+                                if (buttonArea) {
+                                    buttonArea.style.display = 'none';
+                                }
+                                return !!workArea || !!buttonArea;
+                            };
+
+                            if (applyHide()) {
+                                return;
+                            }
+
+                            let attempts = 0;
+                            const timer = window.setInterval(function () {
+                                attempts++;
+                                if (applyHide() || attempts >= 20) {
+                                    window.clearInterval(timer);
+                                }
+                            }, 200);
+                    }
                     function loadText() {
                             var value = search;
                             var name = 'xlsx.xlsx';
@@ -65,17 +90,13 @@
                                enableAddBackTop: true,//返回头部按钮
                                forceCalculation: false, //下面是导出插件 默认关闭
                                enableAddRow: false, // 允许增加行
-                               plugins: [{ name: 'chart' }, { name: 'exportXlsx', config: { url: 'luckyToXlsx' } }, {
-                               name: 'print', config: {
-                               license: ''
-                               }
-                               }],
-                                    data:exportJson.sheets,
-                                    title:exportJson.info.name,
-                                    userInfo:exportJson.info.name.creator
-                                });
-                            });
-                    }
+                                      data:exportJson.sheets,
+                                      title:exportJson.info.name,
+                                      userInfo:exportJson.info.name.creator
+                                  });
+                                 hidePreviewOnlyUi();
+                             });
+                     }
 
    loadText();
 

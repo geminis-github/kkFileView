@@ -73,6 +73,12 @@ public class TrustHostFilter implements Filter {
             return true;
         }
 
+        String normalizedHost = host.trim().toLowerCase(Locale.ROOT);
+        // 允许同机回环地址，便于同机部署的业务系统通过 kkFileView 代理读取受控源文件。
+        if ("127.0.0.1".equals(normalizedHost) || "localhost".equals(normalizedHost)) {
+            return false;
+        }
+
         // 如果配置了黑名单，优先检查黑名单
         if (CollectionUtils.isNotEmpty(ConfigConstants.getNotTrustHostSet())
                 && matchAnyPattern(host, ConfigConstants.getNotTrustHostSet())) {

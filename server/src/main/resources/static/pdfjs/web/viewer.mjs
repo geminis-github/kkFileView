@@ -21971,20 +21971,24 @@ const PDFViewerApplication = {
     } = this;
     let file;
 	let disablePresentationMode;
-    let disableOpenFile;
-    let disablePrint;
-    let disableDownload;
-    let disableBookmark;
-    let disableEditing;
+	let disableOpenFile;
+	let disablePrint;
+	let disableDownload;
+	let disableBookmark;
+	let hideSidebarToggle;
+	let sidebarViewOnLoad;
+	let disableEditing;
     const queryString = document.location.search.substring(1);
     const params = parseQueryString(queryString);
     file = params.get("file") ?? AppOptions.get("defaultUrl");
 	disablePresentationMode = params.get('disablepresentationmode') ?? 'false';
-    disableOpenFile = params.get("disableopenfile") ?? 'false';
-    disablePrint = params.get("disableprint") ?? 'false';
-    disableDownload = params.get("disabledownload") ?? 'false';
-    disableBookmark = params.get("disablebookmark") ?? 'false';
-    disableEditing = params.get("disableediting") ?? 'false';
+	disableOpenFile = params.get("disableopenfile") ?? 'false';
+	disablePrint = params.get("disableprint") ?? 'false';
+	disableDownload = params.get("disabledownload") ?? 'false';
+	disableBookmark = params.get("disablebookmark") ?? 'false';
+	hideSidebarToggle = params.get("hidesidebartoggle") ?? 'false';
+	sidebarViewOnLoad = params.get("sidebarviewonload");
+	disableEditing = params.get("disableediting") ?? 'false';
     kkhighlightAll = params.get("pdfhighlightall") ?? 'false';
     watermarkTxt= params.get('watermarktxt') ?? 'false';
     try {
@@ -22072,12 +22076,52 @@ const PDFViewerApplication = {
                         }
                         if ('true' === disableDownload) {
                             document.getElementById("downloadButton").style.display = 'none';
-                            document.getElementById("secondaryDownload").style.display = 'none';
-                        }
+				     document.getElementById("secondaryDownload").style.display = 'none';
+				 }
 
-                        if ('true' === disableEditing) {
-                            document.getElementById("editorHighlight").style.display = 'none';
-                            document.getElementById("editorFreeText").style.display = 'none';
+				 if ('true' === hideSidebarToggle) {
+					 const applyHideSidebarToggle = () => {
+						 const toggleButton = document.getElementById("viewsManagerToggleButton");
+						 const viewsManager = document.getElementById("viewsManager");
+						 const outerContainer = document.getElementById("outerContainer");
+						 if (toggleButton) {
+							 toggleButton.hidden = true;
+							 toggleButton.setAttribute("aria-hidden", "true");
+							 toggleButton.classList.add("hidden");
+							 toggleButton.style.display = 'none';
+							 toggleButton.style.visibility = 'hidden';
+							 toggleButton.style.width = '0';
+							 toggleButton.style.minWidth = '0';
+							 toggleButton.style.padding = '0';
+							 toggleButton.style.margin = '0';
+						 }
+						 if (viewsManager) {
+							 viewsManager.style.display = 'none';
+							 viewsManager.style.visibility = 'hidden';
+							 viewsManager.hidden = true;
+						 }
+				 if (outerContainer) {
+					 outerContainer.classList.remove("viewsManagerOpen", "viewsManagerMoving", "viewsManagerResizing");
+				 }
+			 };
+					 applyHideSidebarToggle();
+					 let hideAttempts = 0;
+					 const hideTimer = window.setInterval(() => {
+						 hideAttempts++;
+						 applyHideSidebarToggle();
+						 if (hideAttempts >= 15) {
+				 window.clearInterval(hideTimer);
+			 }
+		 }, 200);
+	 }
+
+	 if (sidebarViewOnLoad === '0' || sidebarViewOnLoad === 'none') {
+		 AppOptions.set("sidebarViewOnLoad", SidebarView.NONE);
+	 }
+
+                         if ('true' === disableEditing) {
+                             document.getElementById("editorHighlight").style.display = 'none';
+                             document.getElementById("editorFreeText").style.display = 'none';
                             document.getElementById("editorInk").style.display = 'none';
                             document.getElementById("editorStamp").style.display = 'none';
                             document.getElementById("editorModeSeparator").style.display = 'none';
