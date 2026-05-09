@@ -86,6 +86,7 @@ public class OnlinePreviewController {
         model.addAttribute("highlightall", highlightall);
         model.addAttribute("page", page);
         model.addAttribute("kkagent", kkagent);
+        model.addAttribute("hideSidebarToggle", req.getParameter("hidesidebartoggle"));
         model.addAttribute("file", fileAttribute);
         FilePreview filePreview = previewFactory.get(fileAttribute);
         logger.info("预览文件url：{}，previewType：{}", fileUrl, fileAttribute.getType());

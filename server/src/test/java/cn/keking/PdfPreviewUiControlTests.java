@@ -15,9 +15,10 @@ public class PdfPreviewUiControlTests {
     void shouldExposeSidebarToggleDisableFlagInPdfTemplate() throws IOException {
         String pdfTemplate = readResource("/web/pdf.ftl");
 
-        assertTrue(pdfTemplate.contains("hidesidebartoggle=${pdfSidebarToggleDisable}"));
-        assertTrue(pdfTemplate.contains("pdfSidebarToggleDisable === 'true' ? '#page=1' : '#page=1&pagemode=thumbs'"));
-        assertTrue(pdfTemplate.contains("url.startsWith('http://127.0.0.1:39966/')"));
+        assertTrue(pdfTemplate.contains("${hideSidebarToggle!(file.hideSidebarToggle!pdfSidebarToggleDisable)}"));
+        assertTrue(pdfTemplate.contains("var pdfHash = '#page=1';"));
+        assertTrue(pdfTemplate.contains("hidesidebartoggle=\" + pdfSidebarToggleDisable + \""));
+        assertTrue(pdfTemplate.contains("!url.startsWith(baseUrl)"));
     }
 
     @Test

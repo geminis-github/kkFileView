@@ -24,12 +24,12 @@
  	var url = '${finalUrl}';
 	var kkagent = '${kkagent}';
     var baseUrl = '${baseUrl}'.endsWith('/') ? '${baseUrl}' : '${baseUrl}' + '/';
-    if (kkagent === 'true' || !(url.startsWith(baseUrl) || url.startsWith('http://127.0.0.1:39966/') || url.startsWith('http://localhost:39966/'))) {
+    if (kkagent === 'true' || !url.startsWith(baseUrl)) {
        url = baseUrl + 'getCorsFile?urlPath=' + encodeURIComponent(Base64.encode(url))+ "&key=${kkkey}";
     }
-    var pdfSidebarToggleDisable = '${pdfSidebarToggleDisable}';
+    var pdfSidebarToggleDisable = '${hideSidebarToggle!(file.hideSidebarToggle!pdfSidebarToggleDisable)}';
     var pdfHash = '#page=1';
-    document.getElementsByTagName('iframe')[0].src = "${baseUrl}pdfjs/web/viewer.html?file=" + encodeURIComponent(url) + "&disablepresentationmode=${pdfPresentationModeDisable}&disableopenfile=${pdfOpenFileDisable}&disableprint=${pdfPrintDisable}&disabledownload=${pdfDownloadDisable}&disablebookmark=${pdfBookmarkDisable}&hidesidebartoggle=${pdfSidebarToggleDisable}&sidebarviewonload=0&disableediting=${pdfDisableEditing}" + pdfHash;
+    document.getElementsByTagName('iframe')[0].src = "${baseUrl}pdfjs/web/viewer.html?file=" + encodeURIComponent(url) + "&disablepresentationmode=${pdfPresentationModeDisable}&disableopenfile=${pdfOpenFileDisable}&disableprint=${pdfPrintDisable}&disabledownload=${pdfDownloadDisable}&disablebookmark=${pdfBookmarkDisable}&hidesidebartoggle=" + pdfSidebarToggleDisable + "&sidebarviewonload=0&disableediting=${pdfDisableEditing}" + pdfHash;
     document.getElementsByTagName('iframe')[0].height = document.documentElement.clientHeight - 10;
     /**
      * 页面变化调整高度

@@ -146,7 +146,7 @@
     <label><button onclick="tiaozhuan()">跳转HTML预览</button></label>
     <button id="confirm-button" onclick="print()">打印</button>
 </div>
-<div id="luckysheet" style="margin:0px;padding:0px;position:absolute;width:100%;left: 0px;top: 20px;bottom: 0px;outline: none;"></div>
+<div id="luckysheet" style="margin:0px;padding:0px;position:absolute;width:100%;left: 0px;top: 0px;bottom: 0px;outline: none;"></div>
 
 <script src="xlsx/luckyexcel.umd.js"></script>
 <script>
@@ -189,9 +189,42 @@
             loadingOverlay.style.opacity = '0';
             setTimeout(() => {
                 loadingOverlay.style.display = 'none';
-                document.getElementById('button-area').style.display = 'block';
+                hidePreviewOnlyPanels();
             }, 300);
         }
+    }
+
+    function hidePreviewOnlyPanels() {
+        const buttonArea = document.getElementById('button-area');
+        if (buttonArea) {
+            buttonArea.style.display = 'none';
+        }
+        document.querySelectorAll('.luckysheet-work-area.luckysheet-noselected-text').forEach(function(node) {
+            node.style.display = 'none';
+        });
+    }
+
+    function normalizeGridContainerLayout() {
+        let attempts = 0;
+        const applyLayout = function() {
+            const root = document.querySelector('#luckysheet > .luckysheet');
+            const grid = document.querySelector('.luckysheet-grid-container.luckysheet-scrollbars-enabled');
+            if (!root || !grid) {
+                attempts++;
+                if (attempts < 20) {
+                    window.setTimeout(applyLayout, 100);
+                }
+                return;
+            }
+            const offsetTop = parseFloat(getComputedStyle(grid).top || '0');
+            if (!Number.isFinite(offsetTop) || offsetTop <= 0) {
+                return;
+            }
+            root.style.setProperty('position', 'relative', 'important');
+            root.style.setProperty('top', '-' + offsetTop + 'px', 'important');
+            root.style.setProperty('height', 'calc(100% + ' + offsetTop + 'px)', 'important');
+        };
+        applyLayout();
     }
 
     // 重试加载
@@ -272,12 +305,12 @@
                                         exportXlsx: true,
                                     },
                                    allowCopy: true, // 是否允许拷贝
-                showtoolbar:  ${xlsxshowtoolbar?string('true','false')},  // 是否显示工具栏
-                showinfobar: true, // 是否显示顶部信息栏
+                showtoolbar: false,  // 预览场景固定隐藏工具栏，避免上方预留空白且不破坏网格坐标
+                showinfobar: false, // 是否显示顶部信息栏
                 // myFolderUrl: "/",//作用：左上角<返回按钮的链接
-                showsheetbar: true, // 是否显示底部sheet页按钮
-                showstatisticBar: true, // 是否显示底部计数栏
-                sheetBottomConfig: true, // sheet页下方的添加行按钮和回到顶部按钮配置
+                showsheetbar: false, // 是否显示底部sheet页按钮
+                showstatisticBar: false, // 是否显示底部计数栏
+                sheetBottomConfig: false, // sheet页下方的添加行按钮和回到顶部按钮配置
                 allowEdit: ${(xlsxallowEdit!false)?string('true','false')},// 是否允许前台编辑
                 enableAddRow: false, // 允许增加行
                 enableAddCol: false, // 允许增加列
@@ -285,7 +318,7 @@
                 showRowBar: true, // 是否显示行号区域
                 showColumnBar: false, // 是否显示列号区域
                 sheetFormulaBar: false, // 是否显示公式栏
-                enableAddBackTop: true,//返回头部按钮
+                enableAddBackTop: false,//返回头部按钮
                 forceCalculation: false, //下面是导出插件 默认关闭
                                     data: exportJson.sheets,
                                     title: exportJson.info.name,
@@ -293,6 +326,8 @@
                                     // 添加加载完成的回调
                                     hook: {
                                         workbookCreateAfter: function() {
+                                            hidePreviewOnlyPanels();
+                                            normalizeGridContainerLayout();
                                             resolve();
                                         }
                                     }
@@ -327,6 +362,10 @@
             // 可以在这里添加取消加载的逻辑
             console.log('用户取消了加载');
         }
+    });
+
+    window.addEventListener('resize', function() {
+        normalizeGridContainerLayout();
     });
 </script>
 </body>

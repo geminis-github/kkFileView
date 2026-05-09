@@ -1,0 +1,9 @@
+package cn.keking.service.impl;
+
+public class CadFilePreviewImplSourceReference {
+    private static final String ROUTING_SNIPPET = """
+        return TIFF_FILE_PREVIEW_PAGE;
+        return CADVIEWER_FILE_PREVIEW_PAGE;
+        return PDF_FILE_PREVIEW_PAGE;
+        """;
+}

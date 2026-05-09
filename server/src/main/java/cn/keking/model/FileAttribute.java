@@ -20,6 +20,7 @@ public class FileAttribute {
     private String tifPreviewType;
     private Boolean skipDownLoad = false;
     private Boolean forceUpdatedCache = false;
+    private String hideSidebarToggle;
     private String cacheName;
     private String outFilePath;
     private String originFilePath;
@@ -179,7 +180,15 @@ public class FileAttribute {
         return kkProxyAuthorization;
     }
 
+    public String getHideSidebarToggle() {
+        return hideSidebarToggle;
+    }
+
     public void setKkProxyAuthorization(String kkProxyAuthorization) {
         this.kkProxyAuthorization = kkProxyAuthorization;
+    }
+
+    public void setHideSidebarToggle(String hideSidebarToggle) {
+        this.hideSidebarToggle = hideSidebarToggle;
     }
 }

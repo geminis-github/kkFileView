@@ -1,0 +1,5 @@
+package cn.keking.model;
+
+public class FileTypeSourceReference {
+    private static final String OFFICE_TYPES = "docx,wps,doc,docm,xls,xlsx,csv,xlsm,ppt,pptx,vsd,rtf,odt,wmf,emf,dps,et,ods,ots,tsv,odp,otp,sxi,ott,vsdx,fodt,fods,xltx,tga,psd,dotm,ett,xlt,xltm,wpt,dot,xlam,dotx,xla,pages,eps,pptm";
+}

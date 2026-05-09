@@ -1,0 +1,8 @@
+package cn.keking.service.impl;
+
+public class TiffFilePreviewImplSourceReference {
+    private static final String ROUTING_SNIPPET = """
+        return PDF_FILE_PREVIEW_PAGE;
+        return TIFF_FILE_PREVIEW_PAGE;
+        """;
+}

@@ -293,13 +293,17 @@ public class FileHandlerService {
         attribute.setSuffix(suffix);
         attribute.setUrl(url);
         if (req != null) {
-            String officePreviewType = req.getParameter("officePreviewType");
-            String forceUpdatedCache = req.getParameter("forceUpdatedCache");
-            String usePasswordCache = req.getParameter("usePasswordCache");
-            if (StringUtils.hasText(officePreviewType)) {
-                attribute.setOfficePreviewType(officePreviewType);
-            }
-            if (StringUtils.hasText(compressFileKey)) {
+			String officePreviewType = req.getParameter("officePreviewType");
+			String forceUpdatedCache = req.getParameter("forceUpdatedCache");
+			String usePasswordCache = req.getParameter("usePasswordCache");
+			String hideSidebarToggle = req.getParameter("hidesidebartoggle");
+			if (StringUtils.hasText(officePreviewType)) {
+				attribute.setOfficePreviewType(officePreviewType);
+			}
+			if (StringUtils.hasText(hideSidebarToggle)) {
+				attribute.setHideSidebarToggle(hideSidebarToggle);
+			}
+			if (StringUtils.hasText(compressFileKey)) {
                 attribute.setCompressFile(isCompressFile);
                 attribute.setCompressFileKey(compressFileKey);
             }

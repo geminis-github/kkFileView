@@ -1,0 +1,23 @@
+package cn.keking.service.impl;
+
+public class OfficeFilePreviewImplSourceReference {
+    private static final String ROUTING_SNIPPET = """
+        if (!officePreviewType.equalsIgnoreCase("html")) {
+            if (ConfigConstants.getOfficeTypeWeb().equalsIgnoreCase("web")) {
+                if (suffix.equalsIgnoreCase("xlsx")) {
+                    return XLSX_FILE_PREVIEW_PAGE;
+                }
+                if (suffix.equalsIgnoreCase("csv")) {
+                    return CSV_FILE_PREVIEW_PAGE;
+                }
+            }
+        }
+
+        if (OFFICE_PREVIEW_TYPE_IMAGE.equals(officePreviewType)) {
+            return (isPPT ? PPT_FILE_PREVIEW_PAGE : OFFICE_PICTURE_FILE_PREVIEW_PAGE);
+        }
+
+        boolean isPPT = suffix.equalsIgnoreCase("ppt") || suffix.equalsIgnoreCase("pptx");
+        return isHtmlView ? EXEL_FILE_PREVIEW_PAGE : PDF_FILE_PREVIEW_PAGE;
+        """;
+}
