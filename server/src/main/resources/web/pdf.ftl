@@ -29,7 +29,7 @@
     }
     var pdfSidebarToggleDisable = '${hideSidebarToggle!(file.hideSidebarToggle!pdfSidebarToggleDisable)}';
     var pdfHash = '#page=1';
-    document.getElementsByTagName('iframe')[0].src = "${baseUrl}pdfjs/web/viewer.html?file=" + encodeURIComponent(url) + "&disablepresentationmode=${pdfPresentationModeDisable}&disableopenfile=${pdfOpenFileDisable}&disableprint=${pdfPrintDisable}&disabledownload=${pdfDownloadDisable}&disablebookmark=${pdfBookmarkDisable}&hidesidebartoggle=" + pdfSidebarToggleDisable + "&sidebarviewonload=0&disableediting=${pdfDisableEditing}" + pdfHash;
+    document.getElementsByTagName('iframe')[0].src = "${baseUrl}pdfjs/web/viewer.html?file=" + encodeURIComponent(url) + "&disablepresentationmode=${pdfPresentationModeDisable}&disableopenfile=${pdfOpenFileDisable}&disableprint=${pdfPrintDisable}&disabledownload=${pdfDownloadDisable}&disablebookmark=${pdfBookmarkDisable}&sidebarviewonload=" + (pdfSidebarToggleDisable === 'true' ? '0' : '1') + "&disableediting=${pdfDisableEditing}" + pdfHash;
     document.getElementsByTagName('iframe')[0].height = document.documentElement.clientHeight - 10;
     /**
      * 页面变化调整高度
